@@ -14,10 +14,10 @@ Answering system](https://github.com/WDAqua/Qanary).
 
 There are two options (requirements) for starting the service:
 
--   option 1: a pre-trained model, or
+- option 1: a pre-trained model, or
 
--   option 2: there must be either compatible datasets for training and
-    testing.
+- option 2: there must be either compatible datasets for training and
+  testing.
 
 ## Option 1
 
@@ -40,15 +40,15 @@ Additionally, the file names must be defined in the
 [.env](./AutomationService/.env) file. Both datasets must always be in
 CSV file format and meet the following requirements:
 
--   Each file contains columns for the input-text (first column) and
-    each entity the model should be able to identify.
+- Each file contains columns for the input-text (first column) and each
+  entity the model should be able to identify.
 
--   Then, each data-text is written into the text-column and
-    additionally, the values for each entity inside the text are defined
-    separately in the respective column.
+- Then, each data-text is written into the text-column and additionally,
+  the values for each entity inside the text are defined separately in
+  the respective column.
 
--   If a text does not contain a value for a defined entity, the
-    corresponding cell must be empty.
+- If a text does not contain a value for a defined entity, the
+  corresponding cell must be empty.
 
 An example for an [exemplary CSV-formatted dataset for recognizing names
 of people](./AutomationService/ExampleBodies/name) would be something
@@ -62,7 +62,7 @@ like this:
 <col style="width: 25%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;">Name</th>
 <th style="text-align: left;">First_Name</th>
 <th style="text-align: left;">Middle_Name</th>
@@ -70,27 +70,27 @@ like this:
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td style="text-align: left;"><p>I am Ms Walters</p></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><p>Walters</p></td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;"><p>Do you think Silke will come?</p></td>
 <td style="text-align: left;"><p>Silke</p></td>
 <td style="text-align: left;"></td>
 <td
 style="text-align: left;"><p>startquestionansweringwithtextquestion</p></td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;"><p>I do have a middlename, it’s
 Heinz-Wilhelm</p></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><p>Heinz-Wilhelm</p></td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;"><p>You can send the data to Ingetraut
 Renz</p></td>
 <td style="text-align: left;"><p>Ingetraut</p></td>
@@ -177,44 +177,44 @@ However, in that case additional configurations are needed to be done.
 To connect the service to an existing Qanary pipeline, the following
 steps must be taken:
 
--   In the highest [.env](./AutomationService/.env) file, the following
-    values have to be adjusted:
+- In the highest [.env](./AutomationService/.env) file, the following
+  values have to be adjusted:
 
-    -   `SPRING_BOOT_ADMIN_URL`
+  - `SPRING_BOOT_ADMIN_URL`
 
-    -   `SPRING_BOOT_ADMIN_USERNAME`
+  - `SPRING_BOOT_ADMIN_USERNAME`
 
-    -   `SPRING_BOOT_ADMIN_PASSWORD`
+  - `SPRING_BOOT_ADMIN_PASSWORD`
 
--   In the same file, the component connection settings have to be
-    adjusted:
+- In the same file, the component connection settings have to be
+  adjusted:
 
-    -   `SERVICE_HOST`
+  - `SERVICE_HOST`
 
-    -   `SERVICE_PORT`
+  - `SERVICE_PORT`
 
--   You can also find the component name and description in this file
+- You can also find the component name and description in this file
 
 To connect the service with an already existing ML Flow Logger, the
 following steps must be taken:
 
--   In the [.env](./AutomationService/AutomationServiceBackend/app/.env)
-    file of the component, the following values have to be adjusted:
+- In the [.env](./AutomationService/AutomationServiceBackend/app/.env)
+  file of the component, the following values have to be adjusted:
 
-    -   `MLFLOW_URI`
+  - `MLFLOW_URI`
 
--   In the same file, if SFTP is used, the following values have to be
-    adjusted:
+- In the same file, if SFTP is used, the following values have to be
+  adjusted:
 
-    -   `USE_SFTP = True`
+  - `USE_SFTP = True`
 
-    -   `MLFLOW_HOST`
+  - `MLFLOW_HOST`
 
-    -   `MLFLOW_PORT`
+  - `MLFLOW_PORT`
 
--   In the highest [.env](./AutomationService/.env) file, the ML FLOW
-    Logger values are only relevant for the complete system and do not
-    need to be paid attention to for the standalone component
+- In the highest [.env](./AutomationService/.env) file, the ML FLOW
+  Logger values are only relevant for the complete system and do not
+  need to be paid attention to for the standalone component
 
 ## Possible errors
 
@@ -435,7 +435,7 @@ As an example, if you want to upload a file such as:
 <col style="width: 16%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;">Text</th>
 <th style="text-align: left;">First_Name</th>
 <th style="text-align: left;">Middle_Name</th>
@@ -443,35 +443,35 @@ As an example, if you want to upload a file such as:
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td style="text-align: left;"><p>People call me Ida Clayton
 Henderson</p></td>
 <td style="text-align: left;"><p>Ida</p></td>
 <td style="text-align: left;"><p>Clayton</p></td>
 <td style="text-align: left;"><p>Henderson</p></td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;"><p>I am happy to meet you, too. You can
 call me Kira.</p></td>
 <td style="text-align: left;"><p>Kira</p></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;"><p>You can send the data to Eberhard
 Rump</p></td>
 <td style="text-align: left;"><p>Eberhard</p></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"><p>Rump</p></td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;"><p>Please send all business inquiries to
 Jessie Edwin Fowler</p></td>
 <td style="text-align: left;"><p>Jessie</p></td>
 <td style="text-align: left;"><p>Edwin</p></td>
 <td style="text-align: left;"><p>Fowler</p></td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;"><p>Oh, I actually go by Lioba
 Alexandra.</p></td>
 <td style="text-align: left;"><p>Lioba</p></td>
@@ -495,7 +495,7 @@ like:
 <col style="width: 11%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;">Text</th>
 <th style="text-align: left;">First_Name</th>
 <th style="text-align: left;">Middle_Name</th>
@@ -506,7 +506,7 @@ like:
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td style="text-align: left;"><p>People call me Ida Clayton
 Henderson</p></td>
 <td style="text-align: left;"><p>Ida</p></td>
@@ -516,7 +516,7 @@ Henderson</p></td>
 <td style="text-align: left;"><p>Henderson</p></td>
 <td style="text-align: left;"><p>Clayton</p></td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;"><p>I am happy to meet you, too. You can
 call me Kira.</p></td>
 <td style="text-align: left;"><p>Kira</p></td>
@@ -526,7 +526,7 @@ call me Kira.</p></td>
 <td style="text-align: left;"></td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;"><p>You can send the data to Eberhard
 Rump</p></td>
 <td style="text-align: left;"><p>Eberhard</p></td>
@@ -536,7 +536,7 @@ Rump</p></td>
 <td style="text-align: left;"><p>Rump</p></td>
 <td style="text-align: left;"></td>
 </tr>
-<tr class="even">
+<tr>
 <td style="text-align: left;"><p>Please send all business inquiries to
 Jessie Edwin Fowler</p></td>
 <td style="text-align: left;"><p>Jessie</p></td>
@@ -546,7 +546,7 @@ Jessie Edwin Fowler</p></td>
 <td style="text-align: left;"><p>Fowler</p></td>
 <td style="text-align: left;"><p>Edwin</p></td>
 </tr>
-<tr class="odd">
+<tr>
 <td style="text-align: left;"><p>Oh, I actually go by Lioba
 Alexandra.</p></td>
 <td style="text-align: left;"><p>Lioba</p></td>
@@ -681,7 +681,7 @@ be:
 <col style="width: 12%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th style="text-align: left;">text</th>
 <th style="text-align: left;">language</th>
 <th style="text-align: left;">entities_First_Name</th>
@@ -691,7 +691,7 @@ be:
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td style="text-align: left;"><p>I am called Marilyn Monroe.</p></td>
 <td style="text-align: left;"><p>en</p></td>
 <td style="text-align: left;"><p>Marilyn</p></td>
@@ -756,17 +756,17 @@ container (until overwritten again). The used model will always be the
 
 After the training, you can find your files here:
 
--   Trainingdata is saved as `train.csv` in
-    `/code/app/spacy_model/corpus/trainingdata/`
+- Trainingdata is saved as `train.csv` in
+  `/code/app/spacy_model/corpus/trainingdata/`
 
--   Testingdata is saved as `test.csv` in
-    `/code/app/spacy_model/corpus/trainingdata/`
+- Testingdata is saved as `test.csv` in
+  `/code/app/spacy_model/corpus/trainingdata/`
 
--   The generated docbins are saved as `train.spacy` and `test.spacy` in
-    `/code/app/spacy_model/corpus/spacy-docbins/`
+- The generated docbins are saved as `train.spacy` and `test.spacy` in
+  `/code/app/spacy_model/corpus/spacy-docbins/`
 
--   The model (only the contents of the model-best) will be found in
-    `/code/app/spacy_model/output/model-best/`
+- The model (only the contents of the model-best) will be found in
+  `/code/app/spacy_model/output/model-best/`
 
 Everything else such as the other trained model will be deleted.
 
@@ -937,36 +937,36 @@ When starting a training process via the `\retrain`-endpoint with the
 once its concluded. The logs can be found in the `AutoML Model Training`
 tab. The logged data contains the attributes:
 
--   `component_name`: The name of the component that triggered this log
+- `component_name`: The name of the component that triggered this log
 
--   `component_type`: The type of the component, in this case always NER
+- `component_type`: The type of the component, in this case always NER
 
--   `entities`: The entities this trained model could recognize
+- `entities`: The entities this trained model could recognize
 
--   `hardware`: The hardware the model was trained on
+- `hardware`: The hardware the model was trained on
 
--   `language`: The language of the model, specified by the user
+- `language`: The language of the model, specified by the user
 
--   `model`: The model that was used. SpaCy returns multiple models (the
-    last and the best), but the component always takes "model-best",
-    which was the best performing.
+- `model`: The model that was used. SpaCy returns multiple models (the
+  last and the best), but the component always takes "model-best", which
+  was the best performing.
 
--   `model_uuid`: The UUID that’s assigned to this training run.
+- `model_uuid`: The UUID that’s assigned to this training run.
 
--   `modeltype`: The model type entered with the training options
+- `modeltype`: The model type entered with the training options
 
--   `time`: The time needed to conclude the training
+- `time`: The time needed to conclude the training
 
 Within the "Artifacts", there are some files logged:
 
--   `Datasets`: In this directory, text files are stored that contain
-    the training and testing data given
+- `Datasets`: In this directory, text files are stored that contain the
+  training and testing data given
 
--   `config.json`: The configuration used to train the model
+- `config.json`: The configuration used to train the model
 
--   `model_metrics.json`: This file is the meta.json of the model, it
-    contains all kinds of information such as the performance while
-    training.
+- `model_metrics.json`: This file is the meta.json of the model, it
+  contains all kinds of information such as the performance while
+  training.
 
 When the training is concluded, the testdata is used to trigger the NER
 process and log the results for each given input. This logging happens
@@ -981,19 +981,19 @@ When a POST request is sent to the `/api` endpoint (found in the
 texts. Files will not be logged as one but each input line by itself.
 The logged values are:
 
--   `input`: The given input text
+- `input`: The given input text
 
--   `model_uuid`: The UUID of this call; It will be the same for all
-    input texts of the same file and if the process is triggered through
-    the training, it will be the same as the training process, too.
+- `model_uuid`: The UUID of this call; It will be the same for all input
+  texts of the same file and if the process is triggered through the
+  training, it will be the same as the training process, too.
 
--   `runtime`: The time needed for the result for this text.
+- `runtime`: The time needed for the result for this text.
 
 Within the `Artifacts`, there are two files logged:
 
--   `predicted_target.json`: The result of the NER
+- `predicted_target.json`: The result of the NER
 
--   `true_target.json`: The expected result, if provided with the input
+- `true_target.json`: The expected result, if provided with the input
 
 ### Annotation Logging
 
@@ -1002,14 +1002,14 @@ When a text is entered in the Qanary interface (found in the
 too. There are no additional parameters to be set as this is a
 requirement. The logged data is:
 
--   `input`: The given input text
+- `input`: The given input text
 
--   `model_uuid`: The UUID of this call
+- `model_uuid`: The UUID of this call
 
--   `predicted_target`: The result of the NER, containing the recognized
-    entities and their positions within the input
+- `predicted_target`: The result of the NER, containing the recognized
+  entities and their positions within the input
 
--   `qanary_graph_id`: The graph the annotations was saved to
+- `qanary_graph_id`: The graph the annotations was saved to
 
 Please note that the process of logging NER uploads can take up some
 time if bigger datasets are provided.
@@ -1024,59 +1024,59 @@ Dockerhub](https://hub.docker.com/u/qanary), named
 Note that these are built to be run as part of the qanary pipeline. For
 example, you could replace the build call in the
 
--   [The image with a spacy based model for name (first, middle and last
-    name) recognition in
-    GER](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-name-spacy-de)
+- [The image with a spacy based model for name (first, middle and last
+  name) recognition in
+  GER](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-name-spacy-de)
 
--   [The image with a spacy based model for name (first, middle and last
-    name) recognition in
-    EN](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-name-spacy-en)
+- [The image with a spacy based model for name (first, middle and last
+  name) recognition in
+  EN](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-name-spacy-en)
 
--   [The image with a bert based model for name (first, middle and last
-    name) recognition in
-    GER](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-name-bert-de)
+- [The image with a bert based model for name (first, middle and last
+  name) recognition in
+  GER](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-name-bert-de)
 
--   [The image with a bert based model for name (first, middle and last
-    name) recognition in
-    EN](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-name-bert-en)
+- [The image with a bert based model for name (first, middle and last
+  name) recognition in
+  EN](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-name-bert-en)
 
--   [The image without a base model for name (first, middle and last
-    name) recognition in
-    GER](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-name-nobase-de)
+- [The image without a base model for name (first, middle and last name)
+  recognition in
+  GER](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-name-nobase-de)
 
--   [The image without a base model for name (first, middle and last
-    name) recognition in
-    EN](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-name-nobase-en)
+- [The image without a base model for name (first, middle and last name)
+  recognition in
+  EN](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-name-nobase-en)
 
--   [The image with a spacy based model for address (street, house
-    number, postal code and city) recognition in
-    GER](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-address-spacy-de)
+- [The image with a spacy based model for address (street, house number,
+  postal code and city) recognition in
+  GER](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-address-spacy-de)
 
--   [The image with a spacy based model for address (street, house
-    number, postal code and city) recognition in
-    EN](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-address-spacy-en)
+- [The image with a spacy based model for address (street, house number,
+  postal code and city) recognition in
+  EN](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-address-spacy-en)
 
--   [The image with a bert based model for address (street, house
-    number, postal code and city) recognition in
-    GER](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-address-bert-de)
+- [The image with a bert based model for address (street, house number,
+  postal code and city) recognition in
+  GER](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-address-bert-de)
 
--   [The image with a bert based model for address (street, house
-    number, postal code and city) recognition in
-    EN](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-address-bert-en)
+- [The image with a bert based model for address (street, house number,
+  postal code and city) recognition in
+  EN](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-address-bert-en)
 
--   [The image without a base model for address (street, house number,
-    postal code and city) recognition in
-    GER](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-address-nobase-de)
+- [The image without a base model for address (street, house number,
+  postal code and city) recognition in
+  GER](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-address-nobase-de)
 
--   [The image without a base model for address (street, house number,
-    postal code and city) recognition in
-    EN](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-address-nobase-en)
+- [The image without a base model for address (street, house number,
+  postal code and city) recognition in
+  EN](https://hub.docker.com/r/qanary/qanary-component-ner-automl-pretrained-address-nobase-en)
 
 There is one example for the standalone version of the AutoML service.
 It works outside of Qanary systems and has the same NER- and Retrain
 endpoints, but does not offer any Qanary or MLFlow services.
 
--   [The standalone image with a spacy based model for address (street,
-    house number, postal code and city) recognition in
-    GER](https://hub.docker.com/r/wseresearch/auto-ml-service). It is
-    not updated as frequently as the qanary images.
+- [The standalone image with a spacy based model for address (street,
+  house number, postal code and city) recognition in
+  GER](https://hub.docker.com/r/wseresearch/auto-ml-service). It is not
+  updated as frequently as the qanary images.
